@@ -32,7 +32,6 @@ function pause(){document.activeElement?.blur();if(state==='running'){state='pau
 function end(){if(state!=='running'||rewarded)return;rewarded=true;state='over';const reward=window.BunnyShop.reward(runId,Math.floor(distance),carrots);$('#runReward').hidden=false;$('#runReward').textContent=reward.ok?'🪙 +'+reward.earned.toLocaleString('ko-KR')+' 코인 적립 · 거리 '+Math.floor(Math.floor(distance)/3)+' + 당근 '+carrots:'코인 적립 실패: '+reward.message;tone(160,.3,'triangle');burst(rabbitX(),ground-y-25,'#fff3c5',12);const record=Math.floor(distance);if(record>best){best=record;try{localStorage.setItem('bunny-run-best',best)}catch{}}updateHUD();$('#title').innerHTML='잘 달렸어요!<br>한 번 더 폴짝?';$('#message').innerHTML=`이번 모험은 <strong>${record}m</strong>! 당근 <strong>${carrots}개</strong>를 모았어요.<br>조금 일찍 점프하면 더 멀리 갈 수 있어요.`;$('#start').innerHTML='다시 달리기 <span>↻</span>';$('#introHint').innerHTML='<kbd>Enter</kbd> 키로도 다시 시작';overlay.hidden=false;$('#pause').disabled=true;$('#mobileJump').hidden=true;$('#runningNote').hidden=true;$('#announcement').textContent=`게임 종료. ${record}미터, 당근 ${carrots}개`}
 function spawnHighZone(){
  const zone={x:W+Math.max(160,speed*.65),w:Math.max(900,W*.8),h:terrain.HIGH_PATH};zones.push(zone);
- items=items.filter(o=>o.kind==='carrot'||o.x<rabbitX()-40);
  for(let i=0;i<Math.floor((zone.w-100)/52);i++)items.push({x:zone.x+60+i*52,w:16,h:24,kind:'carrot',lift:zone.h+35,minHeight:zone.h});
  nextZone=distance+200;$('#announcement').textContent='높은 당근 길이 다가와요. 점프 3레벨부터 올라갈 수 있어요.';
 }
