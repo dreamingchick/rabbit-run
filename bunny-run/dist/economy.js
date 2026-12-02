@@ -1,6 +1,6 @@
 (function(root){
  'use strict';
- const KEY='bunny-run-traits-v2',LEGACY='bunny-run-economy-v1',MAX_LEVEL=5;
+ const KEY='pd1-classic-dev:bunny-run-traits-v2',LEGACY='pd1-classic-dev:bunny-run-economy-v1',MAX_LEVEL=5;
  const valid=k=>k==='speed'||k==='jump';
  const int=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
  const empty=()=>({coins:0,levels:{speed:0,jump:0},selected:{speed:0,jump:0},lastRun:null,migrationRefund:0});

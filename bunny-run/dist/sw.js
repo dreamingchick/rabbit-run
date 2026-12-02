@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='bunny-run-v05-dads-arcade-20261123';
-const SHELL=['./','./index.html','./style.css','./game.js','./bunny-sprites.js','./pwa.js','./economy.js','./shop.js','./terrain.js','./manifest.webmanifest','./assets/bunny-a-atlas.png','./assets/icons/icon-192.png','./assets/icons/icon-512.png','./assets/icons/icon-maskable-512.png','./assets/icons/apple-touch-icon.png'];
+const CACHE='bunny-run-v06-arcade-quiz-20261130';
+const SHELL=['./','./index.html','./style.css','./game.js','./game.js?v=arcade-quiz-1','./arcade-quiz.js?v=1','./arcade-quiz.css?v=1','./bunny-sprites.js','./pwa.js','./economy.js','./shop.js','./terrain.js','./manifest.webmanifest','./assets/bunny-a-atlas.png','./assets/icons/icon-192.png','./assets/icons/icon-512.png','./assets/icons/icon-maskable-512.png','./assets/icons/apple-touch-icon.png'];
 const assetURLs=new Set(SHELL.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
@@ -30,8 +30,9 @@ self.addEventListener('fetch',event=>{
    return await cache.match(new URL('./index.html',self.registration.scope).href)||fetch(request);
   })());return;
  }
- if(assetURLs.has(plain.href))event.respondWith((async()=>{
+ const assetURL=assetURLs.has(url.href)?url.href:plain.href;
+ if(assetURLs.has(assetURL))event.respondWith((async()=>{
   const cache=await caches.open(CACHE);
-  return await cache.match(plain.href)||fetch(request);
+  return await cache.match(assetURL)||fetch(request);
  })());
 });

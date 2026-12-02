@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-02",
+  "source": {
+    "site": "5a6928240a71e72d148edee6fd069f09779cf07b",
+    "github": "2fe1bf2d8589ab7acada3a753e341dddff50c985"
+  },
+  "zip": {
+    "file": "PD1-bunnyrun_Codex_Handoff.zip",
+    "sha256": "8c8695074767431bc4bce92fd8b60e5e78d9b827841205ee71dd4c641c439717"
+  },
+  "siteFiles": [
+    {
+      "path": ".openai/hosting.json",
+      "bytes": 112,
+      "sha256": "60584827a3e74f41fc790d77459586704779643b01b89766b932929b04d58384"
+    },
+    {
+      "path": "dist/arcade-quiz.css",
+      "bytes": 1169,
+      "sha256": "8f310b0982a68d67d0a3c5d507a427e861edd2697c57925704cf2d1250f6a0fd"
+    },
+    {
+      "path": "dist/arcade-quiz.js",
+      "bytes": 25056,
+      "sha256": "09e78917420a08ada2de92741fe45ae44b35a85be1a2c1c1b02fa11f5b3de842"
+    },
+    {
+      "path": "dist/assets/bunny-a-atlas.png",
+      "bytes": 2160202,
+      "sha256": "ef04ed63d6917b0754ba4feaf5260a0af47dacd847ff35bfb12f17c8c259c9f4"
+    },
+    {
+      "path": "dist/assets/icons/apple-touch-icon.png",
+      "bytes": 35522,
+      "sha256": "351968d1eb3b5f250d877fb5184fc78956e423faebcd37f98531e7c807e33ac5"
+    },
+    {
+      "path": "dist/assets/icons/icon-192.png",
+      "bytes": 40570,
+      "sha256": "fe480be3839b25e547f94a35403fc094882a1f0710fffbb102ae767bde5fa34b"
+    },
+    {
+      "path": "dist/assets/icons/icon-512.png",
+      "bytes": 265404,
+      "sha256": "eb2f96c2e65e11e48b15b21a1fff4e1d9d9922e8bde02a893a6fc21fffad6849"
+    },
+    {
+      "path": "dist/assets/icons/icon-maskable-512.png",
+      "bytes": 265404,
+      "sha256": "eb2f96c2e65e11e48b15b21a1fff4e1d9d9922e8bde02a893a6fc21fffad6849"
+    },
+    {
+      "path": "dist/bunny-sprites.js",
+      "bytes": 1780,
+      "sha256": "7a673d053236a64cfbfe816b7d0d17d57ad528f2de9e8fc01054d7404971d6c1"
+    },
+    {
+      "path": "dist/economy.js",
+      "bytes": 3569,
+      "sha256": "26bd95c3084ec06b1d6030640b6c3e6376be4d16500763ef41543128d7bf0af4"
+    },
+    {
+      "path": "dist/game.js",
+      "bytes": 13136,
+      "sha256": "af1beaa5f8ae643ebda85e7c819397c4f01e5f40202e4c42f60117edb10739dc"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 6854,
+      "sha256": "bd0edda679e1183d29ac59703347ebd61aff3d0628d6ed6dc56795db4b155e9c"
+    },
+    {
+      "path": "dist/manifest.webmanifest",
+      "bytes": 737,
+      "sha256": "1f29540668ec8c033ca19b40ed1ebc74209587455d37df86bb2bd8a8ef61335d"
+    },
+    {
+      "path": "dist/pwa.js",
+      "bytes": 3942,
+      "sha256": "457bb80f0851ec6c8f16fbb6ff9ef16b9305bd5729f02c203d918ef5fabd3570"
+    },
+    {
+      "path": "dist/shop.js",
+      "bytes": 3297,
+      "sha256": "175d69f144dd05a41e09257ebf2e20fd1ad110d60c3343256bc14012a4205f40"
+    },
+    {
+      "path": "dist/style.css",
+      "bytes": 12149,
+      "sha256": "1a072df3f4ef8f3a4c4dbbc21f3a621d7d637b4de4c53618195f8ab2500c748c"
+    },
+    {
+      "path": "dist/sw.js",
+      "bytes": 2120,
+      "sha256": "0ecac2e9f10ff796ccdddc71e765287b44446ae6c720950a3ccee720d7241919"
+    },
+    {
+      "path": "dist/terrain.js",
+      "bytes": 830,
+      "sha256": "e8e36149438826018bfd4710423f6686c8d77029ab6ccd16102b4cbe408756b0"
+    },
+    {
+      "path": "ICON-PRODUCTION.txt",
+      "bytes": 1157,
+      "sha256": "ff6e70e7733422b98afe5ac759f114ac38c70c4cb460b9b361e1d31f02756047"
+    },
+    {
+      "path": "PWA.md",
+      "bytes": 2213,
+      "sha256": "87ad4da5b9b048dd5d8869e45cd785d4fba9fb093d882394579e1e2a4961d68f"
+    }
+  ],
+  "gitFiles": [
+    {
+      "path": ".gitignore",
+      "bytes": 82,
+      "sha256": "74e1c005bdedec204d72b1b21e2d716bb706c906711d329418e1317f7a403fa2"
+    },
+    {
+      "path": "bunny-a-production.txt",
+      "bytes": 2218,
+      "sha256": "8a7a15bbcc05c61d64e8da4f1b77381a97d54bdcc927485cea182997e8bdd6a4"
+    },
+    {
+      "path": "bunny-run/dist/assets/bunny-a-atlas.png",
+      "bytes": 2160202,
+      "sha256": "ef04ed63d6917b0754ba4feaf5260a0af47dacd847ff35bfb12f17c8c259c9f4"
+    },
+    {
+      "path": "bunny-run/dist/assets/icons/apple-touch-icon.png",
+      "bytes": 35522,
+      "sha256": "351968d1eb3b5f250d877fb5184fc78956e423faebcd37f98531e7c807e33ac5"
+    },
+    {
+      "path": "bunny-run/dist/assets/icons/icon-192.png",
+      "bytes": 40570,
+      "sha256": "fe480be3839b25e547f94a35403fc094882a1f0710fffbb102ae767bde5fa34b"
+    },
+    {
+      "path": "bunny-run/dist/assets/icons/icon-512.png",
+      "bytes": 265404,
+      "sha256": "eb2f96c2e65e11e48b15b21a1fff4e1d9d9922e8bde02a893a6fc21fffad6849"
+    },
+    {
+      "path": "bunny-run/dist/assets/icons/icon-maskable-512.png",
+      "bytes": 265404,
+      "sha256": "eb2f96c2e65e11e48b15b21a1fff4e1d9d9922e8bde02a893a6fc21fffad6849"
+    },
+    {
+      "path": "bunny-run/dist/bunny-sprites.js",
+      "bytes": 1780,
+      "sha256": "7a673d053236a64cfbfe816b7d0d17d57ad528f2de9e8fc01054d7404971d6c1"
+    },
+    {
+      "path": "bunny-run/dist/economy.js",
+      "bytes": 3569,
+      "sha256": "26bd95c3084ec06b1d6030640b6c3e6376be4d16500763ef41543128d7bf0af4"
+    },
+    {
+      "path": "bunny-run/dist/game.js",
+      "bytes": 12938,
+      "sha256": "9b88cdcedc51e95aa240250ad876a11117bd6227df06457868a093b817bf2308"
+    },
+    {
+      "path": "bunny-run/dist/index.html",
+      "bytes": 6742,
+      "sha256": "8fafc4d2fd4d6cdacb804c99e6644177b4b7e18d54ab995daab84337e5a4536d"
+    },
+    {
+      "path": "bunny-run/dist/manifest.webmanifest",
+      "bytes": 737,
+      "sha256": "1f29540668ec8c033ca19b40ed1ebc74209587455d37df86bb2bd8a8ef61335d"
+    },
+    {
+      "path": "bunny-run/dist/pwa.js",
+      "bytes": 3942,
+      "sha256": "457bb80f0851ec6c8f16fbb6ff9ef16b9305bd5729f02c203d918ef5fabd3570"
+    },
+    {
+      "path": "bunny-run/dist/shop.js",
+      "bytes": 3297,
+      "sha256": "175d69f144dd05a41e09257ebf2e20fd1ad110d60c3343256bc14012a4205f40"
+    },
+    {
+      "path": "bunny-run/dist/style.css",
+      "bytes": 12149,
+      "sha256": "1a072df3f4ef8f3a4c4dbbc21f3a621d7d637b4de4c53618195f8ab2500c748c"
+    },
+    {
+      "path": "bunny-run/dist/sw.js",
+      "bytes": 1987,
+      "sha256": "07bb302040913ba7dd5776e59f100eff430ead7878d3f43ae20c35bfdbfc7c66"
+    },
+    {
+      "path": "bunny-run/dist/terrain.js",
+      "bytes": 830,
+      "sha256": "e8e36149438826018bfd4710423f6686c8d77029ab6ccd16102b4cbe408756b0"
+    },
+    {
+      "path": "bunny-run/ICON-PRODUCTION.txt",
+      "bytes": 1157,
+      "sha256": "ff6e70e7733422b98afe5ac759f114ac38c70c4cb460b9b361e1d31f02756047"
+    },
+    {
+      "path": "bunny-run/PWA.md",
+      "bytes": 2213,
+      "sha256": "87ad4da5b9b048dd5d8869e45cd785d4fba9fb093d882394579e1e2a4961d68f"
+    },
+    {
+      "path": "check-game.cjs",
+      "bytes": 3759,
+      "sha256": "9bb80fa8de659c6794a55120c4598d765bb43483e1fa216d973befc4110b11fb"
+    },
+    {
+      "path": "check-pwa.cjs",
+      "bytes": 4716,
+      "sha256": "8fee15df191a5fb20065dd5e946a75006d162a8d57417a19a8107e30267ccad8"
+    },
+    {
+      "path": "check-shop.cjs",
+      "bytes": 6104,
+      "sha256": "a4d868e656a8d18d6ee23b202c5b1d58ee56dc110d75acee619e452bdcdd918e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4774,
+      "sha256": "641913e320e7aea38bf74a791ac8bf175a31d32fc436c9bdf1d4ff090be5d1b2"
+    }
+  ],
+  "differences": [
+    {
+      "path": "dist/arcade-quiz.css",
+      "status": "site-only"
+    },
+    {
+      "path": "dist/arcade-quiz.js",
+      "status": "site-only"
+    },
+    {
+      "path": "dist/assets/bunny-a-atlas.png",
+      "status": "identical"
+    },
+    {
+      "path": "dist/assets/icons/apple-touch-icon.png",
+      "status": "identical"
+    },
+    {
+      "path": "dist/assets/icons/icon-192.png",
+      "status": "identical"
+    },
+    {
+      "path": "dist/assets/icons/icon-512.png",
+      "status": "identical"
+    },
+    {
+      "path": "dist/assets/icons/icon-maskable-512.png",
+      "status": "identical"
+    },
+    {
+      "path": "dist/bunny-sprites.js",
+      "status": "identical"
+    },
+    {
+      "path": "dist/economy.js",
+      "status": "identical"
+    },
+    {
+      "path": "dist/game.js",
+      "status": "differs"
+    },
+    {
+      "path": "dist/index.html",
+      "status": "differs"
+    },
+    {
+      "path": "dist/manifest.webmanifest",
+      "status": "identical"
+    },
+    {
+      "path": "dist/pwa.js",
+      "status": "identical"
+    },
+    {
+      "path": "dist/shop.js",
+      "status": "identical"
+    },
+    {
+      "path": "dist/style.css",
+      "status": "identical"
+    },
+    {
+      "path": "dist/sw.js",
+      "status": "differs"
+    },
+    {
+      "path": "dist/terrain.js",
+      "status": "identical"
+    }
+  ],
+  "quiz": {
+    "count": 100,
+    "uniqueIds": 100,
+    "valid": true
+  },
+  "storageKeys": [
+    "bunny-run-best",
+    "bunny-run-traits-v2",
+    "bunny-run-economy-v1"
+  ],
+  "physics": {
+    "speed": 300,
+    "gravity": 1700,
+    "impulse": 640,
+    "metresPerPixel": 0.05555555555555555,
+    "playerLeft": -17,
+    "playerRight": 31,
+    "logicalWidth": 48,
+    "flightSeconds": 0.7529411764705882,
+    "apex": 120.47058823529412
+  },
+  "limitations": [
+    "No browser-local operating save exported",
+    "No online ranking endpoint/schema found in game source",
+    "Live served asset/source equality not yet captured"
+  ]
+}

@@ -10,7 +10,7 @@ sandbox.window.addEventListener=sandbox.addEventListener;
 vm.runInNewContext(fs.readFileSync('bunny-run/dist/economy.js','utf8'),sandbox);sandbox.window.BunnyEconomy=sandbox.BunnyEconomy;vm.runInNewContext(fs.readFileSync('bunny-run/dist/shop.js','utf8'),sandbox);
 vm.runInNewContext(fs.readFileSync('bunny-run/dist/terrain.js','utf8'),sandbox);sandbox.window.BunnyTerrain=sandbox.BunnyTerrain;
 vm.runInNewContext(fs.readFileSync('bunny-run/dist/bunny-sprites.js','utf8'),sandbox);
-let src=fs.readFileSync('bunny-run/dist/game.js','utf8').replace('requestAnimationFrame(frame);\n})();','globalThis.test={start,jump,pause,step,frame,get time(){return time},get landing(){return landing},get status(){return state},get y(){return y},get distance(){return distance},get carrots(){return carrots},get items(){return items}};\n})();');
+let src=fs.readFileSync('bunny-run/dist/game.js','utf8').replaceAll('\r\n','\n').replace('requestAnimationFrame(frame);\n})();','globalThis.test={start,jump,pause,step,frame,get time(){return time},get landing(){return landing},get status(){return state},get y(){return y},get distance(){return distance},get carrots(){return carrots},get items(){return items}};\n})();');
 vm.runInNewContext(src,sandbox);const g=sandbox.test;
 g.frame(16);g.start();assert.equal(g.status,'running');g.jump();g.step(.1);assert(g.y>0,'jump rises');g.pause();assert.equal(g.status,'paused');const d=g.distance;g.step(.2);assert.equal(g.distance,d,'pause freezes game');g.pause();for(let i=0;i<80&&g.status==='running';i++)g.step(1/120);assert.equal(g.y,0,'jump lands');
 g.items.push({x:244,w:16,h:24,kind:'carrot',lift:35});g.step(.001);assert.equal(g.carrots,1,'collect carrot');

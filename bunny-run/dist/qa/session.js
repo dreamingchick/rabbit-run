@@ -1,0 +1,20 @@
+(function(root){'use strict';const node=typeof module!=='undefined'&&module.exports,S=node?require('./approved-spec.js'):root.PD1Spec,C=node?require('./combat-core.js'):root.PD1Combat;
+ class Session{
+  constructor(store,seed,id){this.store=store;this.id=id;const d=store.snapshot();store.begin(id);this.world=new C.Adventure(seed,d.equipped,d.skill,d.hearts);this.world.start();this.carrots=[];this.nextField=2;this.eventIndex=0;this.count=0;this.mode='playing';this.pending=null;this.error=null;this.summary=null;this.collected={normal:0,golden:0};this.world.onReward=(event,amount,stars)=>this.save(()=>store.reward(id,event,amount,stars));this.world.onHeart=()=>store.heart(id);const baseObstacle=this.world.canSpawnObstacle;this.world.canSpawnObstacle=()=>baseObstacle()&&!this.carrots.some(c=>Math.abs(c.x-(this.world.scroll+1076))<84&&c.y<92);this.world.fieldBlocked=()=>this.carrots.some(c=>c.x+24>this.world.scroll+180);}
+  save(operation,kind=null){try{operation();return true;}catch(e){this.error=e.message;this.pending=operation;this.pendingKind=kind;this.mode='save-error';this.world.pause();return false;}}
+  retry(){if(!this.pending)return false;const p=this.pending;try{p();this.pending=null;this.error=null;if(this.pendingKind==='first-clear'){this.mode='clear';this.eventIndex++;}else this.mode=this.summary?'result':'paused';this.pendingKind=null;return true;}catch(e){this.error=e.message;return false;}}
+  heart(){try{return this.world.useHeart();}catch(e){this.mode='save-error';this.error=e.message;this.pending=()=>{this.world.state='running';try{if(!this.world.useHeart())throw Error('하트 재시도 실패');}finally{this.world.pause();}};this.world.pause();return false;}}
+  spawnField(){const r=this.world;if(r.time<this.nextField)return;this.nextField=r.time+3+r.rng()*2;if(r.monsters.length||r.time>=r.nextMonster)return;const n=2+Math.floor(r.rng()*3),roll=r.rng(),pattern=roll<.4?'ground':roll<.7?'arc':roll<.9?'air':'guide';const group=[];
+   for(let i=0;i<n;i++){const x=r.scroll+1040+i*42,y=pattern==='ground'?24:pattern==='air'?96:pattern==='guide'?72:36+Math.sin((i+1)/(n+1)*Math.PI)*60;const golden=r.rng()<.05;if(r.obstacles.some(o=>Math.abs(o.x+o.w/2-x)<o.w/2+24&&y<o.h+24))return;group.push({id:'c'+(++this.count),x,y,golden,pattern});}this.carrots.push(...group);
+  }
+  step(dt,autopilot=false){if(this.mode!=='playing')return;const r=this.world;r.tick(dt,autopilot);if(r.state==='dead'){this.finish('사망');return;}if(this.mode==='save-error')return;
+   for(;this.eventIndex<r.events.length;this.eventIndex++){const event=r.events[this.eventIndex];const gain=Math.round(50*r.character.carrot);if(!this.save(()=>this.store.reward(this.id,'stage:'+event.stage,gain,5)))return;if(event.stage===9&&!this.store.data.firstClear){if(!this.save(()=>this.store.reward(this.id,'first-clear',Math.round(500*r.character.carrot),0,true),'first-clear'))return;this.eventIndex++;this.mode='clear';r.pause();return;}}
+   this.spawnField();for(const c of this.carrots){if(c.used)continue;const x=c.x-r.scroll;if(Math.abs(x-180)<24&&Math.abs(c.y-(r.y+24))<24){const amount=Math.round((c.golden?25:5)*r.character.carrot);if(!this.save(()=>this.store.reward(this.id,c.id,amount)))return;c.used=true;this.collected[c.golden?'golden':'normal']++;}}
+   this.carrots=this.carrots.filter(c=>!c.used&&c.x-r.scroll>=-24);
+  }
+  pause(){if(this.mode==='playing'){this.mode='paused';this.world.pause();this.world.held=false;}}
+  resume(){if(this.mode==='paused'||this.mode==='clear'){this.mode='playing';this.world.resume();}}
+  finish(reason){if(this.summary)return;const r=this.world;this.summary={reason,distance:r.distance,stage:r.stage,character:r.character.id,skill:r.skill,time:r.time,stats:JSON.parse(JSON.stringify(r.stats)),normal:this.collected.normal,golden:this.collected.golden};r.state='dead';r.held=false;if(this.save(()=>this.store.finish(this.id,this.summary))!==false)this.mode='result';}
+ }
+const api={Session};if(node)module.exports=api;else root.PD1Session=api;
+})(globalThis);

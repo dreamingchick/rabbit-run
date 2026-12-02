@@ -1,8 +1,13 @@
 node_modules/
+/outputs/
 *.tar.gz
-.openai/
-.sites-*/
+/.review/
+/dist/
+/.openai/*
+!/.openai/hosting.json
 .env
 .env.*
 .DS_Store
 Thumbs.db
+/reports/*-4410.json
+/reports/*-seeds.json

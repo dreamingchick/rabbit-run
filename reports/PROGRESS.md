@@ -1,0 +1,23 @@
+# PHASE 0~7 개발·검수 상태 · 2026-12-03
+
+**라이브 미배포.** 운영 Site/main/대문/개인 데이터/운영 랭킹에 쓰지 않는다. 개발 Site는 `appgprj_6b102bd42268819197de5a96fbfa773d`이며 운영 ID와 다르다. 개발 브랜치는 `development/approved-q1-q32-20261202`.
+
+|단계|구현/변경 파일|실제 검사|남은 실패·미확인/다음 작업|
+|---|---|---|---|
+|0|실제 Sites/GitHub 원본 비교, 소스20파일 해시·복원, 퀴즈100문항 조사. PHASE0.md|scripts/audit-baseline.cjs, scripts/capture-public.cjs|실제 사용자 브라우저 저장·외부 클래식 서버 백업은 미확인. 라이브 적용 전에 필요|
+|1|qa/runner-core.js, approved-spec.js: 500m/135%/1초 전환/3등급/정상 이탈 삭제|tests/phase1.cjs: 500시드×10종, ST17까지 8000m, 5000경로 0실패|500시드는 무한한 모든 미래 배치의 증명이 아님|
+|2|qa/combat-core.js: HP/전조/공격/공유무적/교전/투사체/보류형 생성|tests/phase2.cjs: 4410조합, 쿨타임·하트·사망 경계. tests/mixed-placement.cjs 5000경로 0실패|정밀 난이도/몬스터 2마리 동시 구간 활용도와 인간 조작 체감 검수 필요|
+|3|qa/save-system.js, session.js: 즉시 보상·성장·10종·하트·첫클리어|tests/phase3-save.cjs, phase-boundaries.cjs, recovery.cjs|실제 인간 수급률/성장 시간은 미측정. 자동 회피 봇은 인간 밸런스 실측 대체가 아님|
+|4|qa/app.js, shell.css, review.html: 메인/상점/기록/설정/퀴즈/카운트다운/멀티포인터 처리|실제 IAB 브라우저: 시작, 2오답 교체, 3초 시작, 2m 일시정지 유지, 종료·복귀·기록, 6뷰포트 320~768 가로 넘침0, 조작80px|Android/iOS 실기기 멀티터치·잠금·설치·safe-area는 미확인|
+|5|save-system.js, server/api.mjs, drizzle: 마이그레이션/복원/DB·세션·신규 랭킹|SQLite 실제 스키마 테스트 및 복구·중복·오프라인 거부 검사|서버는 범위 검사 수준. 로컬 소유권/생존/매 입력을 서버 권위로 검증하지 않음. 기존 클래식 온라인 서버는 확인되지 않았고 임의 기록 생성 안 함|
+|6|qa/art-audio.js: 자체 코드형 10종/3종/8배경/9BGM·30SFX 카탈로그, 원본 토끼/크레딧 별도 보존|코드 리소스 수/캐시 검사, 브라우저 시각 스모크|**1차 코드형 검수 리소스**. 원본 A안 동급 일러스트 품질·9개 동작 전체·테마 악기·음향 실기기 검수는 미완료. 최종 아트 승인 상태 아님|
+|7|tests 및 reports 증거, 빌드 운영ID 차단, 분리 검수 배포|자동 수치/시드/저장/서버/PWA/브라우저 일부 통과|**종합 QA 완료 아님.** 실기기·운영 데이터 복구·아트/사운드·서버 신뢰 게이트 남음. 라이브 승인 없음|
+
+## 테스트 명령
+`node tests/phase1.cjs`, `node tests/phase2.cjs`, `node tests/phase3-save.cjs`, `node tests/phase-boundaries.cjs`, `node tests/recovery.cjs`, `node tests/mixed-placement.cjs`, `node tests/server.mjs`, `node scripts/build-review.cjs`, `node tests/artifact.mjs`.
+
+## 브라우저 증거와 범위
+IAB 데스크톱 브라우저에서 320×568, 360×640, 375×667, 390×844, 412×915, 768×1024 viewport override를 사용했다. 메인과 플레이에서 가로 넘침 없음, 점프/공격 버튼80×80 및 화면 내부 배치를 DOM 실측. 이는 실제 Android/iOS 기기 검수가 아니다. 콘솔 오류 0건을 확인한 구간은 시작·플레이 스모크에 한정한다. 실사용자 데이터로 마이그레이션하지 않았으며 검수 origin의 데이터만 생성했다.
+
+## 라이브 배포 게이트
+사용자의 명시적 배포 승인, 실제 운영 데이터 백업/복원 확인, 실기기/최종 아트/음원 QA, 서버 검증 한계 수용 및 보완, 패치노트·대문·관리실 동기화와 롤백 계획을 충족한 뒤에만 운영 반영한다. 현재 게이트는 닫혀 있다.
