@@ -1,0 +1,27 @@
+{
+  "environment": "review-only",
+  "liveDeploymentApproved": false,
+  "tests": {
+    "phase1-seeds": {
+      "cases": 5000,
+      "failures": 0,
+      "seeds": 500,
+      "characters": 10,
+      "seconds": 9.536,
+      "sha256": "33fbb95d4e87e34f649af56bbf60911f73906cb03e8c71f80c3ef09695c963e9"
+    },
+    "mixed-seeds": {
+      "cases": 5000,
+      "failures": 0,
+      "seeds": 500,
+      "characters": 10,
+      "seconds": 35.771,
+      "sha256": "dc9ae3e5814702531b16dd6084085b2ffaee734b49f934dfe403cc86653898c5"
+    },
+    "phase2-combat-4410": {
+      "cases": 4410,
+      "failures": 0,
+      "sha256": "ec9681fac50cbcd4a5501b09b81b355f35802c2824ce8924d25341fde849b01e"
+    }
+  }
+}

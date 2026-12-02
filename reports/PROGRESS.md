@@ -14,6 +14,13 @@
 |7|tests 및 reports 증거, 빌드 운영ID 차단, 분리 검수 배포|자동 수치/시드/저장/서버/PWA/브라우저 일부 통과|**종합 QA 완료 아님.** 실기기·운영 데이터 복구·아트/사운드·서버 신뢰 게이트 남음. 라이브 승인 없음|
 
 ## 테스트 명령
+
+검수 링크: https://pd1-bunnyrun-review-20261202.snugbrink3.chatgpt.site (소유자 전용 로그인). 별도 D1 DB 배포 후 실제 브라우저 랭킹 조회 성공. 운영 Site는 읽기 전용 재조회 결과 버전8 유지. GitHub 검수 브랜치 저장 완료. 첫 검수 배포 소스 커밋은 `4c312c86af9b2da94c48529a879823c8f63d9929`이며 이후 수정본의 정확한 해시는 Git 이력을 따른다.
+
+후속 보완: 캐릭터 9동작의 코드형 포즈·종류별 꼬리·하트·기쁨 및 소멸 이펙트, 30종 효과음 이벤트 연결, 사망 직후 전투음 재시작 차단. `/qa/resources.html`에서 비교 가능. `tests/resources.cjs`의 렌더링 수치·효과음6개 제한 검사는 통과했으나 지각 품질 검사는 아니다. `tests/server.mjs`에 상위100 밖 내 순위·동점·전체 중복 제거를 추가해 통과했다.
+
+로컬 PWA 캐시 업데이트를 실제 브라우저에서 적용하여 재화25/최고314m가 유지됨을 확인했다. 이전 캐시를 사용하는 비교판의 신규 함수 누락 오류는 업데이트 적용 후 재현되지 않았다. 실제 모바일 구버전 업데이트는 별도 검수 대상이다.
+
 `node tests/phase1.cjs`, `node tests/phase2.cjs`, `node tests/phase3-save.cjs`, `node tests/phase-boundaries.cjs`, `node tests/recovery.cjs`, `node tests/mixed-placement.cjs`, `node tests/server.mjs`, `node scripts/build-review.cjs`, `node tests/artifact.mjs`.
 
 ## 브라우저 증거와 범위
