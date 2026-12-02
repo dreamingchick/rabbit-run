@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),A=require('../bunny-run/dist/qa/art-audio.js'),S=require('../bunny-run/dist/qa/approved-spec.js');
 // Exercise every renderer state with strict geometry validation, independently of Canvas availability.
-const methods=['save','restore','translate','rotate','scale','beginPath','moveTo','lineTo','bezierCurveTo','fillRect','stroke','arc','fillText'];
-const ctx={fill(){},ellipse(x,y,rx,ry,angle){assert([x,y,rx,ry,angle].every(Number.isFinite));assert(rx>=0&&ry>=0);}};
+const methods=['save','restore','translate','rotate','scale','beginPath','moveTo','lineTo','bezierCurveTo','fillRect','stroke','arc','fillText','closePath','rect','clip'];
+const ctx={createLinearGradient(){return {addColorStop(position,color){assert(position>=0&&position<=1);assert.equal(typeof color,'string');}};},fill(){},ellipse(x,y,rx,ry,angle){assert([x,y,rx,ry,angle].every(Number.isFinite));assert(rx>=0&&ry>=0);}};
 for(const name of methods)ctx[name]=(...args)=>{for(const a of args)if(typeof a==='number')assert(Number.isFinite(a),name);};
 const poses=[['ready',{}],['running',{}],['jump',{}],['running',{attack:true,attackKind:'melee'}],['running',{attack:true,attackKind:'ranged'}],['running',{hurt:true}],['running',{heart:true}],['running',{dead:true}],['running',{celebrate:true}]];
 for(const ch of S.characters)for(const [phase,opts]of poses)for(const t of [0,.05,.2,.49,1])A.character(ctx,ch.id,100,200,phase,t,opts);
