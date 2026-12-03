@@ -2,6 +2,9 @@
  const S=typeof module!=='undefined'&&module.exports?require('./approved-spec.js'):root.PD1Spec;
  const PHYSICS=Object.freeze({speed:300,gravity:1700,impulse:640,pixelsPerMetre:18,W:48,playerX:180,viewWidth:960});
  function random(seed){let x=seed>>>0;return ()=>{x+=0x6D2B79F5;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
+ // Approved progression: probability applies when the candidate is generated.
+ function largeObstacleChance(distance){return distance<500?0:distance<1000?.1:distance<1500?.2:1/3;}
+ function obstacleGrade(distance,roll){const large=largeObstacleChance(distance);return roll<(1-large)/2?0:roll<1-large?1:2;}
  class Runner{
   constructor(seed=1,character='rabbit'){this.rng=random(seed);this.seed=seed;this.character=S.characters.find(c=>c.id===character);if(!this.character)throw Error('character');this.time=0;this.distance=0;this.scroll=0;this.y=0;this.vy=0;this.stage=1;this.scale=1;this.from=1;this.target=1;this.transitionAt=0;this.safeUntil=3;this.nextSpawn=3;this.obstacles=[];this.history=[];this.events=[];this.id=0;this.lastWorldX=-Infinity;this.lastGrade=null;this.state='ready';this.collisions=0;this.jumps=0;this.landings=[];this.lastArrival=-Infinity;this.minimumGap=Infinity;}
   start(){this.state='running';}
@@ -11,8 +14,8 @@
   planJump(){if(this.y>1e-6)return false;const o=this.obstacles.find(o=>!o.passed&&o.x+o.w>this.scroll+PHYSICS.playerX-17);return !!o&&o.x-this.scroll-(PHYSICS.playerX+31)<=PHYSICS.speed*this.scale*(o.grade===2?.15:.2);}
   attemptSpawn(){
    if(this.canSpawnObstacle&&!this.canSpawnObstacle()){this.nextSpawn=this.time+.2;return false;}
-   // Keep measured classic dimensions/frequency. Grade mapping is not invented.
-   const grade=Math.floor(this.rng()*3),shape=[[40,36],[48,46],[72,68]][grade];const candidate={id:++this.id,kind:this.rng()<.5?'rock':'stump',x:this.scroll+PHYSICS.viewWidth+80,w:shape[0],h:shape[1],hit:false,passed:false,created:this.time,grade,damage:[15,25,40][grade]};
+   // Only grade weighting changes; approved geometry, damage and safety stay intact.
+   const grade=obstacleGrade(this.distance,this.rng()),shape=[[40,36],[48,46],[72,68]][grade];const candidate={id:++this.id,kind:this.rng()<.5?'rock':'stump',x:this.scroll+PHYSICS.viewWidth+80,w:shape[0],h:shape[1],hit:false,passed:false,created:this.time,grade,damage:[15,25,40][grade]};
    const maxFlight=2*PHYSICS.impulse*Math.sqrt(1.2)/PHYSICS.gravity;
    // Conservative bound covers future 135% scroll and the longest approved jump.
    const safeGap=PHYSICS.speed*1.35*(maxFlight+(this.lastGrade===2?2.5:.8))+72+PHYSICS.W;
@@ -36,5 +39,5 @@
    this.obstacles=this.obstacles.filter(o=>{if(o.x+o.w>=this.scroll)return true;o.removed={time:this.time,reason:'offscreen',scroll:this.scroll};return false;});
   }
  }
- const api={Runner,PHYSICS,random};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PD1Runner=api;
+ const api={Runner,PHYSICS,random,largeObstacleChance,obstacleGrade};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PD1Runner=api;
 })(globalThis);

@@ -18,5 +18,23 @@
   "remaining": "See reports/PROGRESS.md and QA_CHECKLIST.md",
   "resources": "/qa/resources.html",
   "skinReview": "/qa/resources.html",
-  "worldArtReview": "/qa/world-art.html"
+  "worldArtReview": "/qa/world-art.html",
+  "obstacleProgression": [
+    {
+      "from": 0,
+      "large": 0
+    },
+    {
+      "from": 500,
+      "large": 0.1
+    },
+    {
+      "from": 1000,
+      "large": 0.2
+    },
+    {
+      "from": 1500,
+      "large": "1/3"
+    }
+  ]
 }
