@@ -1,0 +1,32 @@
+dialog.arcade-quiz {
+  box-sizing: border-box;
+  width: min(92vw, 470px);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: clamp(16px, 4vw, 26px);
+  border: 1px solid #76658a;
+  border-radius: 18px;
+  background: #252336;
+  color: #fff8ef;
+  font: 1rem/1.5 system-ui, "Malgun Gothic", sans-serif;
+}
+.arcade-quiz::backdrop { background: #171424dd; }
+.arcade-quiz h2 { margin: 6px 0 14px; font-size: clamp(1.18rem, 5vw, 1.5rem); line-height: 1.4; }
+.arcade-quiz p { margin: 0; }
+.arcade-quiz-category { color: #ffcf74; font-weight: 750; }
+.arcade-quiz-choices { display: grid; gap: 8px; }
+.arcade-quiz button {
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid #76658a;
+  border-radius: 9px;
+  background: #36314b;
+  color: #fff8ef;
+  font: inherit;
+  cursor: pointer;
+}
+.arcade-quiz-choices button { text-align: left; }
+.arcade-quiz button:disabled { background: #4b2d39; opacity: .8; cursor: default; }
+.arcade-quiz button:focus-visible { outline: 2px solid #ffcf74; outline-offset: 2px; }
+.arcade-quiz .arcade-quiz-feedback { margin-top: 12px; min-height: 1.5em; }
+.arcade-quiz form { margin: 10px 0 0; text-align: right; }

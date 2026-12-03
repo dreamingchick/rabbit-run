@@ -1,0 +1,52 @@
+{
+  "captured": "2026-12-02",
+  "records": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "sha256": "a5ee3c8e97a105320b131d4d342daee164937c0b018a946a07b26bbfc3fa0f33",
+      "sourceEqualIgnoringCRLF": false
+    },
+    {
+      "file": "game.js",
+      "status": 200,
+      "sha256": "4217810ecf3ada4cccb310393e696326372a539730a1c5a977df12648c0c297e",
+      "sourceEqualIgnoringCRLF": true
+    },
+    {
+      "file": "economy.js",
+      "status": 200,
+      "sha256": "dbb4db06cbf5a0b58362130dcf3666918dacbd761f7c92a1599a3e51e11e42d1",
+      "sourceEqualIgnoringCRLF": true
+    },
+    {
+      "file": "arcade-quiz.js",
+      "status": 200,
+      "sha256": "c15bea9d6dd9612658eae7ddd4d090abb2210fa742645fc3e814d8ea31573902",
+      "sourceEqualIgnoringCRLF": true
+    },
+    {
+      "file": "sw.js",
+      "status": 200,
+      "sha256": "e5a8e2fa981cd9cbbd113c87e3a3bddb6610eb12f47a1b7dfbf80dad38b67036",
+      "sourceEqualIgnoringCRLF": true
+    },
+    {
+      "file": "manifest.webmanifest",
+      "status": 200,
+      "sha256": "97711ee846d1c4229ea42016283eab379426a21ab6b0eb6445a9487afa90f7c0",
+      "sourceEqualIgnoringCRLF": true
+    }
+  ],
+  "hub": {
+    "status": 200,
+    "links": [
+      "./manifest.webmanifest",
+      "./assets/icon-192.png",
+      "./assets/apple-touch-icon.png",
+      "./style.css?v=5",
+      "./arcade-quiz.css?v=1"
+    ]
+  },
+  "operations": "GET only; no operating data writes"
+}

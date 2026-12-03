@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "bands": [
+    {
+      "distance": 0,
+      "largeProbability": 0,
+      "uniformSamples": 30000,
+      "counts": [
+        15000,
+        15000,
+        0
+      ]
+    },
+    {
+      "distance": 499.999,
+      "largeProbability": 0,
+      "uniformSamples": 30000,
+      "counts": [
+        15000,
+        15000,
+        0
+      ]
+    },
+    {
+      "distance": 500,
+      "largeProbability": 0.1,
+      "uniformSamples": 30000,
+      "counts": [
+        13500,
+        13500,
+        3000
+      ]
+    },
+    {
+      "distance": 999.999,
+      "largeProbability": 0.1,
+      "uniformSamples": 30000,
+      "counts": [
+        13500,
+        13500,
+        3000
+      ]
+    },
+    {
+      "distance": 1000,
+      "largeProbability": 0.2,
+      "uniformSamples": 30000,
+      "counts": [
+        12000,
+        12000,
+        6000
+      ]
+    },
+    {
+      "distance": 1499.999,
+      "largeProbability": 0.2,
+      "uniformSamples": 30000,
+      "counts": [
+        12000,
+        12000,
+        6000
+      ]
+    },
+    {
+      "distance": 1500,
+      "largeProbability": 0.3333333333333333,
+      "uniformSamples": 30000,
+      "counts": [
+        10000,
+        10000,
+        10000
+      ]
+    },
+    {
+      "distance": 8000,
+      "largeProbability": 0.3333333333333333,
+      "uniformSamples": 30000,
+      "counts": [
+        10000,
+        10000,
+        10000
+      ]
+    }
+  ],
+  "seededCandidates": 4000,
+  "scope": "Candidate weights before existing safety rejection, not a guarantee of observed accepted ratios"
+}

@@ -1,0 +1,9 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),inspect=require('../scripts/inspect-sprite.cjs');
+class Image{constructor(){this.complete=true;this.naturalWidth=1536;this.naturalHeight=1024;}}
+const context={Image,module:{exports:{}},globalThis:{}};vm.runInNewContext(fs.readFileSync('bunny-run/dist/qa/art-audio.js','utf8'),context);const A=context.module.exports;
+const legacy=fs.readFileSync('bunny-run/dist/bunny-sprites.js','utf8');const frameText=/const frames=(\[[\s\S]*?\]);/.exec(legacy)[1];assert.deepEqual(JSON.parse(JSON.stringify(A.rabbitFrames)),JSON.parse(frameText));
+assert.deepEqual([0,1,2,3,4,5].map(i=>A.rabbitFrame('running',(i+.01)/13)),[0,1,2,2,3,0]);assert.equal(A.rabbitFrame('ready',0),8);assert.equal(A.rabbitFrame('jump',0,{takeoff:.1}),4);assert.equal(A.rabbitFrame('running',0,{dead:true}),11);
+let draws=0;const ctx=new Proxy({drawImage(image,sx,sy,sw,sh,dx,dy,dw,dh){assert(sx>=0&&sy>=0&&sx+sw<=1536&&sy+sh<=1024);assert([dx,dy,dw,dh].every(Number.isFinite));assert(dw>0&&dh>0);draws++;}},{get(o,k){return o[k]??(()=>{});}});
+for(const id of ['rabbit','mouse'])for(const phase of ['ready','running','jump'])for(const o of [{},{attack:true},{attack:true,attackKind:'ranged'},{heart:true},{hurt:true},{celebrate:true},{dead:true}])A.character(ctx,id,180,300,phase,.5,o);assert.equal(draws,42);
+for(const path of ['assets/bunny-a-atlas.png','assets/mouse-remake-v1.png']){const r=inspect('bunny-run/dist/'+path);assert(r.transparent>100000);assert(r.opaque>100000);assert.equal(r.frames.length,12);}const m=inspect('bunny-run/dist/assets/mouse-remake-v1.png');assert(m.margins.every(v=>v.every(n=>n>=3)),'mouse frame edges clear');
+console.log('PASS: exact original rabbit crops/run sequence, 42 illustrated state draws, atlas bounds, mouse alpha/12 frames/clear margins; visual and real-device QA separate');

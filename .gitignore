@@ -1,0 +1,8 @@
+.sites-*
+node_modules/
+.review/
+outputs/
+dist/server/
+dist/.openai/
+reports/*seeds.json
+reports/phase2-combat-4410.json

@@ -1,0 +1,52 @@
+{
+  "project": "PD1-bunnyrun",
+  "build": "review-2026-12-03",
+  "environment": "isolated owner-private review",
+  "liveDeployed": false,
+  "liveDeploymentApproved": false,
+  "phases": {
+    "0": "source audit and source restore verified; real user-data backup unverified",
+    "1": "500 seeds x10 characters /8000m running paths passed",
+    "2": "4410 rounded numeric combinations and mixed 5000 paths passed",
+    "3": "growth, currency, saves, boundaries and migration fixtures passed",
+    "4": "desktop-browser smoke and six responsive sizes passed; actual mobile pending",
+    "5": "SQLite/API tests passed; hosted isolated D1 rankings read verified in browser",
+    "6": "10 illustrated player skins, 3x20 monster frames, 6 obstacle grades and carrot art integrated; final art/audio/device approval pending",
+    "7": "INCOMPLETE: actual Android/iOS/PWA/multitouch, final art/audio, operating-data restoration pending"
+  },
+  "rankingLimit": "bounds/session checks, not authoritative ownership or survival replay",
+  "remaining": "See reports/PROGRESS.md and QA_CHECKLIST.md",
+  "resources": "/qa/resources.html",
+  "skinReview": "/qa/resources.html",
+  "worldArtReview": "/qa/world-art.html",
+  "obstacleProgression": [
+    {
+      "from": 0,
+      "large": 0
+    },
+    {
+      "from": 500,
+      "large": 0.1
+    },
+    {
+      "from": 1000,
+      "large": 0.2
+    },
+    {
+      "from": 1500,
+      "large": "1/3"
+    }
+  ],
+  "combatReview": "/qa/combat-lab.html",
+  "combatRevision": {
+    "status": "implemented; physical mobile/perceptual QA pending",
+    "pendingApproval": [],
+    "implemented": [
+      "manual melee/ranged shared cooldown",
+      "cosmetic combos/audio/particles/camera/player push",
+      "90% hurtbox with mouse85% modifier;120% attack tolerance",
+      "monster24unit/0.12s recoil and0.12s local freeze;4.5s cap",
+      "last-enemy2s new hazard rest; existing actors preserved;carrots allowed"
+    ]
+  }
+}

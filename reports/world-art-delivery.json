@@ -1,0 +1,50 @@
+{
+  "slime": {
+    "source": "art-source/world/slime-v1.png",
+    "asset": "/assets/world-slime-v1.webp",
+    "width": 1122,
+    "height": 1402,
+    "alphaExact": true,
+    "quality": 98,
+    "visibleRGB_PSNR": 41.93,
+    "sourceBytes": 1218754,
+    "webBytes": 660260,
+    "sourceSHA256": "411a71651ca841dc89681ff05b594a8817bf2443c5ea81f2c3cc96821f670c4b"
+  },
+  "zombie": {
+    "source": "art-source/world/zombie-v1.png",
+    "asset": "/assets/world-zombie-v1.webp",
+    "width": 1122,
+    "height": 1402,
+    "alphaExact": true,
+    "quality": 98,
+    "visibleRGB_PSNR": 42.92,
+    "sourceBytes": 1638928,
+    "webBytes": 758024,
+    "sourceSHA256": "6605b8846e12b5f933099ad086fea76b1b5692ba8a702d5fa76ada542ac11ba2"
+  },
+  "poop": {
+    "source": "art-source/world/poop-v1.png",
+    "asset": "/assets/world-poop-v1.webp",
+    "width": 1122,
+    "height": 1402,
+    "alphaExact": true,
+    "quality": 98,
+    "visibleRGB_PSNR": 41.7,
+    "sourceBytes": 1567556,
+    "webBytes": 849550,
+    "sourceSHA256": "3e8bde805b01ddd29474797eef83cc54473da5a484860e3ca4fdd073f165baf8"
+  },
+  "props": {
+    "source": "art-source/world/props-v1.png",
+    "asset": "/assets/world-props-v1.webp",
+    "width": 1774,
+    "height": 887,
+    "alphaExact": true,
+    "quality": 98,
+    "visibleRGB_PSNR": 41.15,
+    "sourceBytes": 902747,
+    "webBytes": 310586,
+    "sourceSHA256": "835de6f152d4f1af6f70f12d98cfe81c21402315f89526de9f4fbb6550336a2f"
+  }
+}
