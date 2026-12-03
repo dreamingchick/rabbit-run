@@ -11,11 +11,12 @@
     "3": "growth, currency, saves, boundaries and migration fixtures passed",
     "4": "desktop-browser smoke and six responsive sizes passed; actual mobile pending",
     "5": "SQLite/API tests passed; hosted isolated D1 rankings read verified in browser",
-    "6": "10 illustrated player skins and 9 action links reviewed; original rabbit base retained; final art/audio/monster/device approval pending",
+    "6": "10 illustrated player skins, 3x20 monster frames, 6 obstacle grades and carrot art integrated; final art/audio/device approval pending",
     "7": "INCOMPLETE: actual Android/iOS/PWA/multitouch, final art/audio, operating-data restoration pending"
   },
   "rankingLimit": "bounds/session checks, not authoritative ownership or survival replay",
   "remaining": "See reports/PROGRESS.md and QA_CHECKLIST.md",
   "resources": "/qa/resources.html",
-  "skinReview": "/qa/resources.html"
+  "skinReview": "/qa/resources.html",
+  "worldArtReview": "/qa/world-art.html"
 }
