@@ -3,3 +3,5 @@
 body.playing{overflow:hidden;overscroll-behavior:none}.field{touch-action:none}
 
 .card .avatar .skin-card{display:block;width:100%;max-width:200px;height:auto;margin:auto}.skin-status{font-size:14px;line-height:1.5;color:#5c705b;margin:5px 0 12px}
+
+.combat-status{display:flex;justify-content:space-between;min-height:25px;padding:3px 18px;background:#d2dfbb;color:#4f6445;font-size:12px}.combat-status.high-combo{color:#8b5626;font-weight:800;background:#e9ddb0}.ranged{background:#b5c9ab;color:#354c36}@media(max-width:399px){.play-controls{padding-left:12px;padding-right:12px;gap:12px}.attack-pack{gap:12px}.control{width:64px;height:64px;min-width:64px;font-size:15px;padding:6px}.heart-control{width:48px;height:48px;min-width:48px;font-size:12px}.heart-control small{font-size:10px}}

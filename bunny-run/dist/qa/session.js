@@ -9,7 +9,7 @@
   }
   step(dt,autopilot=false){if(this.mode!=='playing')return;const r=this.world;r.tick(dt,autopilot);if(r.state==='dead'){this.finish('사망');return;}if(this.mode==='save-error')return;
    for(;this.eventIndex<r.events.length;this.eventIndex++){const event=r.events[this.eventIndex];const gain=Math.round(50*r.character.carrot);if(!this.save(()=>this.store.reward(this.id,'stage:'+event.stage,gain,5)))return;if(event.stage===9&&!this.store.data.firstClear){if(!this.save(()=>this.store.reward(this.id,'first-clear',Math.round(500*r.character.carrot),0,true),'first-clear'))return;this.eventIndex++;this.mode='clear';r.pause();return;}}
-   this.spawnField();for(const c of this.carrots){if(c.used)continue;const x=c.x-r.scroll;if(Math.abs(x-180)<24&&Math.abs(c.y-(r.y+24))<24){const amount=Math.round((c.golden?25:5)*r.character.carrot);if(!this.save(()=>this.store.reward(this.id,c.id,amount)))return;c.used=true;this.collected[c.golden?'golden':'normal']++;}}
+   this.spawnField();for(const c of this.carrots){if(c.used)continue;const x=c.x-r.scroll;if(Math.abs(x-180)<24&&Math.abs(c.y-(r.y+24))<24){const amount=Math.round((c.golden?25:5)*r.character.carrot);if(!this.save(()=>this.store.reward(this.id,c.id,amount)))return;c.used=true;this.collected[c.golden?'golden':'normal']++;this.collectLog??=[];this.collectLog.push({type:'collect',x,y:c.y,golden:c.golden,time:r.time});}}
    this.carrots=this.carrots.filter(c=>!c.used&&c.x-r.scroll>=-24);
   }
   pause(){if(this.mode==='playing'){this.mode='paused';this.world.pause();this.world.held=false;}}
