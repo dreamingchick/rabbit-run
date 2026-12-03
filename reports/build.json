@@ -1,8 +1,8 @@
 {
   "environment": "review-only",
   "project": "appgprj_6b102bd42268819197de5a96fbfa773d",
-  "assets": 33,
-  "bytes": 6832707,
-  "gzipBytes": 5025318,
-  "cache": "pd1-review-c578f6aba3d9"
+  "assets": 45,
+  "bytes": 20647277,
+  "gzipBytes": 15416888,
+  "cache": "pd1-review-b6577b510ad4"
 }
