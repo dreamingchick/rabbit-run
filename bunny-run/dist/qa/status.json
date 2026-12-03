@@ -39,15 +39,14 @@
   ],
   "combatReview": "/qa/combat-lab.html",
   "combatRevision": {
-    "status": "partial",
-    "pendingApproval": [
-      "90% hurtbox and120% attack tolerance",
-      "monster24unit/0.12s knockback and0.12s freeze",
-      "2s new hazard rest after combat"
-    ],
+    "status": "implemented; physical mobile/perceptual QA pending",
+    "pendingApproval": [],
     "implemented": [
       "manual melee/ranged shared cooldown",
-      "cosmetic combos/audio/particles/camera/player push"
+      "cosmetic combos/audio/particles/camera/player push",
+      "90% hurtbox with mouse85% modifier;120% attack tolerance",
+      "monster24unit/0.12s recoil and0.12s local freeze;4.5s cap",
+      "last-enemy2s new hazard rest; existing actors preserved;carrots allowed"
     ]
   }
 }
