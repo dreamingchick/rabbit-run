@@ -24,4 +24,13 @@
 - 새 운영 Worker50자산 전체 오프라인 파일200, API 캐시 제외, 설치id './', 운영 저장키/원본 보존·복구사본·quota 차단 통과.
 - 실제 Android/iOS·설치PWA·멀티터치·음향/시각 체감은 미확인이다. 이전 빌드의 실기기 검수를 이번 버전 통과로 전용하지 않는다.
 
-배포/공개 HTTP/대문/관리실 결과는 실행 후 추가 기록한다.
+## 실제 배포 결과
+
+- 운영 Sites 저장버전11, 소스 `eac1d3785e6710296a2a55350074157c51cecf52`, 배포 `appgdep_6b12bf5c33c481918cc4e268ed96364f` **succeeded**.
+- 운영 URL https://bunny-meadow-run-sm-1121.snugbrink3.chatgpt.site . 공개 HTTP 메인·release.json·패치노트·SW·manifest·session/app/CSS·랭킹 API9경로200 확인. 버전1.1.0 및 새 배치/하트 코드·기존 설치id·캐시 해시 확인. 랭킹0건(허위 기록 생성 안 함).
+- GitHub 운영 main에 동일 소스 저장. 개발·검수 브랜치와 별도 유지.
+- 아빠네 오락실 대문 저장버전16, 소스 `6ea1640a6becab927fe363dcd5d28fa4dcd8759b`, 배포 `appgdep_6b12bfd0cb908191b1aaad1abaf3d449` **succeeded**. 버전1.1.0과 지면 당근/하트 표시 안내 갱신.
+- 관리실 dad-bunny 버전1.1.0, revision5, 새 배포 이력 추가. 기존7개 개별 검수·문제 기록과 다른16게임은 원문 비교 보존 확인. 관리실 소스 자체는 변경하지 않음. 네이티브 표 조회는 긴 값 잘림이 있어 소유자용 API로 전체17게임을 백업한 후 낙관적 revision 검증으로 저장했다. 최초 인증 헤더 형식 오류401 후 올바른 Bearer 형식으로 재실행 성공.
+- 백업 `../../backups/ops-full-pre-1.1.0.json`, `ops-immediate-pre-1.1.0.json`, `ops-post-1.1.0.json`, `portal-pre-1.1.0-source.tar`; 배포 영수증 `live-release-1.1.0-receipt.json`.
+- 기존 설치 앱에서 예전 화면이 보이면 `/update.html`의 “새 버전 확인·적용”으로 업데이트한다. 사이트 저장소를 지울 필요 없음.
+- 원격 HTTP/네이티브 배포 검증 완료와 실제 브라우저/기기 검수는 구분한다. 후자는 미확인이다.
