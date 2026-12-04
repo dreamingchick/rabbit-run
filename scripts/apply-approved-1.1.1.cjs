@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..'),dev=path.resolve(root,'../../development');
+if(JSON.parse(fs.readFileSync(path.join(root,'.openai/hosting.json'))).project_id!=='appgprj_6b01a66606b08191b18e5eac7149deca')throw Error('Wrong production site');
+if(JSON.parse(fs.readFileSync(path.join(root,'bunny-run/dist/release.json'))).version!=='1.1.0')throw Error('Expected V1.1.0');
+const edit=(f,fn)=>fs.writeFileSync(path.join(root,f),fn(fs.readFileSync(path.join(root,f),'utf8')));
+fs.copyFileSync(path.join(dev,'bunny-run/dist/qa/shell.css'),path.join(root,'bunny-run/dist/qa/shell.css'));
+for(const f of ['bunny-run/dist/qa/review.html','bunny-run/dist/qa/app.js','bunny-run/dist/credits.html','scripts/build-production.cjs','tests/production-release.mjs'])edit(f,s=>s.replaceAll('1.1.0','1.1.1'));
+edit('bunny-run/dist/patch-notes.html',s=>s.replace('<title>버니 런 v1.1.0 패치노트</title>','<title>버니 런 v1.1.1 패치노트</title>').replace('<main><a href="/">버니 런으로</a>',`<main><a href="/">버니 런으로</a><header><div class="tag">BUNNY RUN · v1.1.1 · 2026-12-05</div><h1>PC 조작 버튼을 더 또렷하게</h1><p>PC 브라우저에서 ‘근거리·원거리’가 두 줄로 갈라지던 표시 문제를 수정했습니다.</p></header><ul><li>조작 버튼의 내부 여백을 조정하고 명칭을 한 줄로 유지합니다.</li><li>모바일 버튼 크기와 하트의 두 줄 표시, 조작·전투·저장·랭킹·퀴즈·설치형 웹앱 기능은 유지합니다.</li></ul><p><a class="button" href="/update.html">최신 버전 확인·적용</a></p><h2>이전 업데이트 · v1.1.0</h2>`));
+fs.writeFileSync(path.join(root,'bunny-run/dist/release.json'),JSON.stringify({version:'1.1.1',previousVersion:'1.1.0',reviewSource:'59e57990b4dcd280d43fd9926ca02348a4d0afdb',environment:'production',patchNotes:'/patch-notes.html',date:'2026-12-05'},null,2));
+fs.copyFileSync(path.join(dev,'reports/PC-CONTROL-LABEL-FIX.md'),path.join(root,'reports/PC-CONTROL-LABEL-FIX.md'));
+console.log('Approved CSS fix applied; production labels V1.1.1.');
