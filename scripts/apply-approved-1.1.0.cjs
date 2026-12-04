@@ -1,0 +1,15 @@
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),dev=path.resolve(root,'../../development');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'.openai/hosting.json')));
+if(manifest.project_id!=='appgprj_6b01a66606b08191b18e5eac7149deca')throw Error('Wrong production project');
+const edit=(file,fn)=>{const p=path.join(root,file);fs.writeFileSync(p,fn(fs.readFileSync(p,'utf8')));};
+if(JSON.parse(fs.readFileSync(path.join(root,'bunny-run/dist/release.json'))).version!=='1.0.0')throw Error('Expected V1.0.0 baseline');
+for(const file of ['bunny-run/dist/qa/session.js','bunny-run/dist/qa/shell.css'])fs.copyFileSync(path.join(dev,file),path.join(root,file));
+edit('bunny-run/dist/qa/app.js',s=>{const before="String(r.hearts)+'개 / '+(2-r.heartUses)+'회'";if(!s.includes(before))throw Error('Heart label baseline changed');return s.replace(before,"String(r.hearts)+'개\\n남은 '+(2-r.heartUses)+'회'").replaceAll('v1.0.0','v1.1.0');});
+for(const file of ['bunny-run/dist/qa/review.html','bunny-run/dist/credits.html'])edit(file,s=>s.replaceAll('v1.0.0','v1.1.0'));
+edit('scripts/build-production.cjs',s=>s.replaceAll("'1.0.0'","'1.1.0'"));
+edit('tests/production-release.mjs',s=>s.replaceAll('1.0.0','1.1.0'));
+edit('bunny-run/dist/patch-notes.html',s=>s.replace('<title>버니 런 v1.0.0 패치노트</title>','<title>버니 런 v1.1.0 패치노트</title>').replace('<main><a href="/">버니 런으로</a>',`<main><a href="/">버니 런으로</a><header><div class="tag">BUNNY RUN · v1.1.0 · 2026-12-04</div><h1>더 편하게 모으는 당근,<br>또렷해진 하트 버튼</h1><p>현재 V1.0.0의 모험을 유지하며 수집 위치와 버튼 표시를 개선했습니다.</p></header><h2>이번 업데이트</h2><ul><li>필드 수집 아이템은 개별적으로 지면 70%, 공중 30% 확률로 등장합니다. 짧은 판에서는 실제 비율이 달라질 수 있습니다.</li><li>지면 당근은 점프 없이, 공중 당근은 기존 점프로 모을 수 있습니다. 황금 당근 5% 확률과 보상액은 유지합니다.</li><li>하트 버튼은 보유 수량과 이번 판 남은 사용 횟수를 두 줄로 표시합니다. 작은 화면에서 텍스트가 잘리던 문제를 수정했습니다.</li><li>기존 조작·이동 속도·점프·전투·장애물 생성 규칙·캐릭터 능력과 가격은 유지합니다. 지면 수집이 늘면서 실제 획득량은 달라질 수 있습니다.</li><li>보유 재화·캐릭터·기록·랭킹·퀴즈·설치형 웹앱을 유지합니다. 이번 업데이트에는 데이터 이전이나 랭킹 초기화가 없습니다.</li></ul><p><a class="button" href="/update.html">최신 버전 확인·적용</a></p><h2>이전 업데이트 · v1.0.0</h2>`));
+fs.writeFileSync(path.join(root,'bunny-run/dist/release.json'),JSON.stringify({version:'1.1.0',previousVersion:'1.0.0',reviewSource:'a4334f60a10fadc5b353f0a61aaae5a4ccde81a9',environment:'production',patchNotes:'/patch-notes.html',date:'2026-12-04'},null,2));
+for(const file of ['GAME_DESIGN.md','BALANCE_SPEC.md','reports/ITEM-PLACEMENT-7030.md','reports/HEART-LABEL-FIX.md'])fs.copyFileSync(path.join(dev,file),path.join(root,file));
+console.log('Applied approved 70/30 placement and heart label to production V1.0.0, version V1.1.0. Storage/API/manifest unchanged.');
