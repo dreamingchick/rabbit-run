@@ -16,4 +16,11 @@
 - 운영 체크아웃 `node scripts/build-production.cjs`, `node tests/production-release.mjs`, `node tests/inline-scripts.cjs`, `git diff --check` 통과.50자산 전체 오프라인 파일200, API 비캐시, 설치id './', 운영 저장키/기존 원문 보존 검사 통과.
 - 게임 로직은 바꾸지 않아 기존500시드×10캐릭터 및4,410전투 조합을 불필요하게 재실행하지 않았다. 이번 검증 범위는 승인 CSS 승격과 운영 패키지/저장/PWA 보존이다.
 
-배포 영수증과 공개 HTTP·대문·관리실 결과는 실행 후 추가한다.
+## 배포 완료
+
+- 운영 Sites 저장버전12, 소스 `b6c716e8e097c88202847f174402230746d60687`, 배포 `appgdep_6b1350631a948191be9e96726d1433bd` succeeded.
+- 공개 메인/release.json/패치노트/CSS/manifest/SW/랭킹 API7경로200 확인. CSS는 승인 검수본과 줄바꿈 정규화 후 완전 일치. 버전1.1.1, PWA 캐시 `pd1-bunnyrun-v1-c2e27187936e`, 기존 설치id 확인.
+- 대문 Sites 저장버전17, 소스 `d9af9d486c35d9d3e66390fcb7c4aa5b507aea34`, 배포 `appgdep_6b1350b787ec8191a57946a7d6cb372b` succeeded. 버전1.1.1·PC 공격 버튼 줄바꿈 수정 안내 갱신.
+- 관리실 dad-bunny 버전1.1.1/revision6 및 새 배포 이력 저장. 기존7개 개별 검수·문제 기록과 다른16개 게임은 원문 비교 보존 확인.
+- 영수증 `../../backups/live-release-1.1.1-receipt.json`; 관리실 배포 직전/후 스냅샷 `ops-immediate-pre-1.1.1.json`, `ops-post-1.1.1.json`.
+- 기존 설치 앱/브라우저에 예전 화면이 남으면 `/update.html`에서 새 버전을 적용한다. 사이트 데이터 삭제는 필요하지 않다.
