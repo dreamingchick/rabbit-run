@@ -1,4 +1,10 @@
-# 현재 라이브: v1.1.0 (2026-12-04)
+# 현재 라이브: v1.1.1 (2026-12-05)
+
+사용자 “확인 완료. 라이브 적용” 승인으로 PC 버튼 줄바꿈 수정을 운영 Sites 저장버전12로 반영했다. 운영 소스 `b6c716e8e097c88202847f174402230746d60687`, 대문 저장버전17, 관리실 dad-bunny revision6. 승인 CSS의 공개 HTTP 일치 및 버전/PWA/랭킹 API 확인. 저장·게임 로직 변경 없음. 이번 직전 롤백은 저장버전11/V1.1.0이다. 상세 `../../release/.sites-checkout/reports/LIVE-RELEASE-1.1.1.md`.
+
+---
+
+# 이전 기록: v1.1.0 (2026-12-04)
 
 사용자 “라이브 반영해줘” 승인으로 수집 위치70/30과 하트 버튼 두 줄 표시를 운영에 반영했다. 운영 Sites 저장버전11, 배포 소스 `eac1d3785e6710296a2a55350074157c51cecf52`, GitHub main은 배포 결과 문서 커밋 `4b7f3ba`까지 보존했다. 대문 저장버전16 및 관리실 dad-bunny revision5 동기화 완료. 공개 HTTP 새 버전/자산/랭킹 API 확인, 실제 기기 검수는 미확인. 이 development는 검수 환경으로 유지한다. 상세 보고는 `../../release/.sites-checkout/reports/LIVE-RELEASE-1.1.0.md`, 영수증은 `../../backups/live-release-1.1.0-receipt.json`. 롤백은 이번 직전 운영 저장버전10/V1.0.0이며 DB/기기 저장은 유지한다.
 
