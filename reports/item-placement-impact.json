@@ -1,0 +1,38 @@
+{
+  "scope": "500 seeds x 10 characters x old/new, no held attack, obstacle evasive autopilot through 8000m. Not human play or a balance target.",
+  "before": {
+    "runs": 5000,
+    "generated": 404617,
+    "collected": 173107,
+    "fieldCarrots": 1058935,
+    "seconds": 1920833.333333419,
+    "obstacles": 109118,
+    "monsters": 172900,
+    "hits": 0,
+    "collectionRate": 0.4278292805294884,
+    "fieldCarrotsPerMinute": 33.07736225596382,
+    "obstaclesPerRun": 21.8236,
+    "monstersPerRun": 34.58
+  },
+  "after": {
+    "runs": 5000,
+    "generated": 404651,
+    "collected": 283186,
+    "fieldCarrots": 1742936,
+    "seconds": 1920833.333333419,
+    "obstacles": 108879,
+    "monsters": 173063,
+    "hits": 0,
+    "collectionRate": 0.6998277528042683,
+    "fieldCarrotsPerMinute": 54.443120173533366,
+    "obstaclesPerRun": 21.7758,
+    "monstersPerRun": 34.6126
+  },
+  "ground": 283994,
+  "air": 120657,
+  "goldenGround": 14653,
+  "goldenAir": 6192,
+  "noSafeSlot": 0,
+  "groundRate": 0.701824535216767,
+  "goldenGroundRate": 0.702950347805229
+}

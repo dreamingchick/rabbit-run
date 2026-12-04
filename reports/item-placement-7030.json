@@ -1,0 +1,64 @@
+{
+  "cases": 5000,
+  "ground": 189460,
+  "air": 79980,
+  "goldenGround": 9250,
+  "goldenAir": 3970,
+  "repositioned": 40120,
+  "noSafeSlot": 0,
+  "mixedGroups": 53520,
+  "protectedFiles": [
+    "runner-core.js",
+    "combat-core.js",
+    "approved-spec.js",
+    "save-system.js",
+    "app.js",
+    "combat-input.js",
+    "combat-feedback.js",
+    "review.html"
+  ],
+  "characters": {
+    "rabbit": {
+      "ground": 18946,
+      "air": 7998
+    },
+    "mouse": {
+      "ground": 18946,
+      "air": 7998
+    },
+    "cat": {
+      "ground": 18946,
+      "air": 7998
+    },
+    "monkey": {
+      "ground": 18946,
+      "air": 7998
+    },
+    "pig": {
+      "ground": 18946,
+      "air": 7998
+    },
+    "dog": {
+      "ground": 18946,
+      "air": 7998
+    },
+    "crab": {
+      "ground": 18946,
+      "air": 7998
+    },
+    "turtle": {
+      "ground": 18946,
+      "air": 7998
+    },
+    "hamster": {
+      "ground": 18946,
+      "air": 7998
+    },
+    "guineaPig": {
+      "ground": 18946,
+      "air": 7998
+    }
+  },
+  "groundRate": 0.7031621140142518,
+  "goldenGroundRate": 0.699697428139183
+}
