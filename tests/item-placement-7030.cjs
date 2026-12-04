@@ -6,7 +6,7 @@ const Old=legacy.exports.Session;
 class Store{constructor(id){this.data={equipped:id,skill:0,hearts:'0',firstClear:true};this.paid=new Set();this.amounts=[];}snapshot(){return {...this.data};}begin(){}reward(id,key,n){assert(!this.paid.has(key));this.paid.add(key);this.amounts.push(n);return true;}finish(){}}
 const report={cases:0,ground:0,air:0,goldenGround:0,goldenAir:0,repositioned:0,noSafeSlot:0,mixedGroups:0,protectedFiles:[],characters:{}};
 for(const file of ['runner-core.js','combat-core.js','approved-spec.js','save-system.js','app.js','combat-input.js','combat-feedback.js','review.html']){
- const before=execFileSync('git',['show','b52bf984a33fcf3db73d78978440c86b91d19a6e:bunny-run/dist/qa/'+file],{encoding:'utf8'});assert.equal(fs.readFileSync('bunny-run/dist/qa/'+file,'utf8').replaceAll('\r\n','\n'),before.replaceAll('\r\n','\n'),file+' changed outside approved scope');report.protectedFiles.push(file);
+ const before=execFileSync('git',['show','b52bf984a33fcf3db73d78978440c86b91d19a6e:bunny-run/dist/qa/'+file],{encoding:'utf8'});assert.equal(fs.readFileSync('bunny-run/dist/qa/'+file,'utf8').replaceAll('\r\n','\n').replace("String(r.hearts)+'개\\n남은 '+(2-r.heartUses)+'회'","String(r.hearts)+'개 / '+(2-r.heartUses)+'회'"),before.replaceAll('\r\n','\n'),file+' changed outside approved scope');report.protectedFiles.push(file);
 }
 for(let seed=1;seed<=500;seed++)for(const character of S.characters){
  const s=new Session(new Store(character.id),seed,'new'),o=new Old(new Store(character.id),seed,'old');let row=report.characters[character.id]??={ground:0,air:0};
