@@ -31,3 +31,10 @@
 - 500시드×10캐릭터 회피5000경로 및 공격병행5000경로 실패0, 4410전투 수치·플랫폼120경로·저장/서버/모의 UI 회귀 통과.
 - 기존 v3 원문은 보존하며 성장 전용 키로 사본 계승. 구 랭킹 테이블은 유지하고 성장 테이블만 추가한다. 검수DB 사전 스냅샷 보존.
 - 실제 브라우저/모바일/설치·터치·음향은 브라우저 연결 불가로 미확인. 라이브 미반영. 상세 growth-development/.sites-checkout/reports/GROWTH-INTEGRATION.md.
+
+## 최신 통합 검수 배포 (2026-12-05)
+- 통합 메인 검수판: https://pd1-bunnyrun-review-20261202.snugbrink3.chatgpt.site/ . 기존 PWA 이용 시 /qa/update.html에서 새 검수판 확인·적용.
+- Sites 저장버전16, 배포 소스028df2b0b23644f434aa2dec60fa68a4f2a907b3, 배포appgdep_6b13c2ed463481918ca8410471007c4e 성공.
+- 주요 JS5개 소스 일치, 메인/업데이트/health/신·구 랭킹200. 새 성장 테이블2개 추가, 기존records0행·sessions7행은 사전 스냅샷과 동일.
+- 최초 Python 기본 UA의 HTML403은 Mozilla UA에서200. 실브라우저/모바일/설치/터치/음향 검수는 미확인 유지. 라이브 변경 없음.
+- 위 결과가 종전 승인 대기·통합 미완료 표기보다 최신이다. 증거: backups/growth-integration-review-receipt.json 및 통합 보고서.

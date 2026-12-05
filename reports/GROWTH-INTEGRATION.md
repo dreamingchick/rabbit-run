@@ -53,3 +53,7 @@
 - IAB 생성 도구가 현재 브라우저 없음으로 반환해 실제 브라우저·Android/iOS·멀티터치·설치PWA·오프라인 체험·연속 수집 음향은 미확인이다. 모의 DOM/HTTP를 실기기 통과로 기록하지 않는다.
 - 자동 검사에서 남은 실패는 없다. 실제 사람의 수집률/성장 시간·최고속도 전투 체감·카메라/높은 길 시인성은 검수 링크에서 확인이 필요하다.
 - 이번 작업은 개발·검수 승인 범위다. 운영 V1.1.1·운영DB·대문·관리실은 변경하지 않았다. 라이브 반영은 별도 승인 후 백업/복구·패치노트·운영 동기화로 진행한다.
+
+## 배포 및 공개 HTTP 확인
+
+검수 전용 Sites 저장버전16, 소스028df2b0b23644f434aa2dec60fa68a4f2a907b3. 배포appgdep_6b13c2ed463481918ca8410471007c4e 성공. 메인 https://pd1-bunnyrun-review-20261202.snugbrink3.chatgpt.site/ 에 단일 통합 게임 적용. /qa/update.html에서 기존 검수 PWA를 갱신할 수 있다. 주요 JS5개 소스 일치, 메인/업데이트/health/신·구 랭킹200 확인. Python 기본 UA의 HTML403은 Mozilla UA에서200으로 확인했다. 브라우저 플레이 통과를 의미하지 않는다. 새 성장 테이블2개만 추가되고 기존records0행·sessions7행은 사전 스냅샷과 동일하다. 운영 사이트·DB는 변경하지 않았다. 영수증은 프로젝트 루트 backups/growth-integration-review-receipt.json.
