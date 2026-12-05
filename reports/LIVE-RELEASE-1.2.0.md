@@ -18,3 +18,11 @@
 - 검수와 운영의 session/runner/combat/growth spec/shell/terrain/퀴즈는 줄바꿈 정규화 후 동일. production manifest는 종전 identity 그대로 보존. 새로운 게임 규칙을 임의 변경하지 않았다.
 - 직전 검수의500시드×10캐릭터 회피5000/공격5000 실패0 및4410전투조합 통과, 자연 플랫폼5000경로19139길 전부10개7:3. 논리 코드가 같아 무의미한 반복 재실행은 생략했다.
 - Android/iOS·멀티터치·실기기 설치·오프라인 체감·음향은 미확인. 사용자의 검수/배포 승인과 에이전트의 실기기 검증을 구분한다. 랭킹은 시간/거리/기본통계 검증이며 소유권/생존 완전 권위가 아니다.
+
+## 배포 후 관측
+
+- 운영 Sites13 소스d725910de781adc1f39d705c9a4c9fadc3f6ea3e, 배포appgdep_6b13d68a174881918a216b1c923f865b succeeded. 공개13경로200, session/save/growth/terrain4파일 소스 일치. API production·liveWrites:true·신/구 규칙 확인.
+- 기존 records0행/sessions27행은 백업과 동일. 성장 테이블2개만 추가. 공개 랭킹에 허위 제출/기록을 만들지 않음.
+- 대문 Sites18 소스057b77cd6d302d4520a4dfdb1119a0854f93bddd, 배포appgdep_6b13d6d1b91c8191abc397d850135e48 succeeded. 공개 버전/안내200.
+- 관리실 dad-bunny1.2.0/revision7 저장 후 재조회, 기존 검수/문제 및 다른16게임 원문 보존. backups/ops-full-pre-1.2.0.json, ops-immediate-pre-1.2.0.json, ops-post-1.2.0.json 참조.
+- 영수증 backups/live-release-1.2.0-receipt.json. 위 확인은 HTTP/자동 검사이며 실제 모바일 미확인 한계는 그대로다. 검수 원본과 직전 복구 자료는 보존한다.

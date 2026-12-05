@@ -1,0 +1,67 @@
+[
+  {
+    "path": "/",
+    "status": 200
+  },
+  {
+    "path": "/release.json",
+    "status": 200,
+    "version": "1.2.0"
+  },
+  {
+    "path": "/patch-notes.html",
+    "status": 200
+  },
+  {
+    "path": "/manifest.webmanifest",
+    "status": 200
+  },
+  {
+    "path": "/sw.js",
+    "status": 200
+  },
+  {
+    "path": "/update.html",
+    "status": 200
+  },
+  {
+    "path": "/qa/session.js",
+    "status": 200,
+    "sourceMatches": true
+  },
+  {
+    "path": "/qa/save-system.js",
+    "status": 200,
+    "sourceMatches": true
+  },
+  {
+    "path": "/qa/growth/spec.js",
+    "status": 200,
+    "sourceMatches": true
+  },
+  {
+    "path": "/terrain.js",
+    "status": 200,
+    "sourceMatches": true
+  },
+  {
+    "path": "/api/health",
+    "status": 200,
+    "rules": [
+      "adventure-v1",
+      "growth-v1"
+    ]
+  },
+  {
+    "path": "/api/rankings?rules=growth-v1",
+    "status": 200,
+    "rules": "growth-v1",
+    "rows": 0
+  },
+  {
+    "path": "/api/rankings?rules=adventure-v1",
+    "status": 200,
+    "rules": "adventure-v1",
+    "rows": 0
+  }
+]
