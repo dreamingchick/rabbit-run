@@ -48,5 +48,5 @@
 
 - 검수 Sites 저장버전15, 소스 ecef1f45225eaae470b8d227441fa0709d5c8b44, 배포 appgdep_6b13aa6c363481918847370512b5dd6f succeeded.
 - 직접 시험장 링크: https://pd1-bunnyrun-review-20261202.snugbrink3.chatgpt.site/qa/growth-run.html . 기존 모험 검수 메인은 유지했다.
-- 별도 체크아웃 원본/빌드와 신규 HTML/스크립트6경로의 실제 HTTP200·내용 일치 확인. 화면 조작 확인을 뜻하지 않는다.
+- 신규 HTML/스크립트6경로의 실제 HTTP200 확인. 스크립트5종은 빌드와 내용 완전 일치. HTML 전체 일치 검사는 처음 실패했으며, 차이를 조사해 본문 끝 플랫폼 보안 스크립트(__CF$cv$params) 추가가 원인임을 확인했다. 닫는 body 앞까지 게임 본문은 일치한다. 화면 조작 확인을 뜻하지 않는다.
 - 영수증: 프로젝트 루트 backups/growth-phase1-review-receipt.json.
