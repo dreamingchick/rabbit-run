@@ -3,15 +3,15 @@
   "characters": 10,
   "ground": 10770,
   "air": 4320,
-  "high": 4320,
+  "high": 0,
   "golden": 860,
   "reached": 58,
   "notReached": 62,
   "groundRate": 0.7137176938369781,
   "natural": {
     "cases": 5000,
-    "platforms": 10554,
+    "platforms": 19139,
     "empty": 0,
-    "highCollected": 13143
+    "highCollected": 85234
   }
 }
