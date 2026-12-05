@@ -1,7 +1,7 @@
 {
-  "version": "1.1.1",
-  "previousVersion": "1.1.0",
-  "reviewSource": "59e57990b4dcd280d43fd9926ca02348a4d0afdb",
+  "version": "1.2.0",
+  "previousVersion": "1.1.1",
+  "reviewSource": "1d4206d34c5a812cedda2202782443ade1510f99",
   "environment": "production",
   "patchNotes": "/patch-notes.html",
   "date": "2026-12-05"

@@ -1,8 +1,8 @@
 {
-  "version": "1.1.1",
+  "version": "1.2.0",
   "environment": "production",
-  "assets": 50,
-  "bytes": 24083369,
-  "gzipBytes": 17999083,
-  "cache": "pd1-bunnyrun-v1-c2e27187936e"
+  "assets": 51,
+  "bytes": 24107665,
+  "gzipBytes": 18007076,
+  "cache": "pd1-bunnyrun-v1-c201129f106c"
 }
