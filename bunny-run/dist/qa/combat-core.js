@@ -4,8 +4,8 @@
  const FEEL=Object.freeze({attackScale:1.2,knockback:24,knockbackSeconds:.12,freezeSeconds:.12,restSeconds:2});
  function damage(c,level,kind){const a=S.attack(level);return Math.round(a[kind]*c[kind]);}
  class Adventure extends R.Runner{
-  constructor(seed,character,skill=0,hearts='0'){
-   super(seed,character);this.skill=skill;this.hp=this.maxHP=this.character.hp;this.hearts=BigInt(hearts);this.heartVisible=this.hearts>0n;this.heartUses=0;this.heartAt=-Infinity;this.attackAt=-Infinity;this.invulnerableUntil=0;this.monsters=[];this.projectiles=[];this.battleLog=[];this.nextMonster=Infinity;this.monsterAfter=0;this.lastAttackEnd=-Infinity;this.monsterHistory=[];this.stageSeen=1;this.held=false;this.lastAttackRequested=false;this.stats={meleeHits:0,rangedHits:0,hits:0,obstacles:0,kills:{slime:0,zombie:0,poop:0},hearts:0};this.onReward=()=>true;this.onHeart=()=>true;
+  constructor(seed,character,skill=0,hearts='0',traits=null){
+   super(seed,character,traits);this.skill=skill;this.hp=this.maxHP=this.character.hp;this.hearts=BigInt(hearts);this.heartVisible=this.hearts>0n;this.heartUses=0;this.heartAt=-Infinity;this.attackAt=-Infinity;this.invulnerableUntil=0;this.monsters=[];this.projectiles=[];this.battleLog=[];this.nextMonster=Infinity;this.monsterAfter=0;this.lastAttackEnd=-Infinity;this.monsterHistory=[];this.stageSeen=1;this.held=false;this.lastAttackRequested=false;this.stats={meleeHits:0,rangedHits:0,hits:0,obstacles:0,kills:{slime:0,zombie:0,poop:0},hearts:0};this.onReward=()=>true;this.onHeart=()=>true;
    this.breathUntil=0;
    this.canSpawnObstacle=()=>this.time>=this.breathUntil&&!this.monsters.some(m=>m.hp>0&&!m.combatEnded)&&this.time>=this.lastAttackEnd+2&&!(this.stage>=2&&this.time>=this.nextMonster);
   }
@@ -19,7 +19,7 @@
   hurt(base,source){if(this.state!=='running'||this.hp<=0||this.time<this.invulnerableUntil-1e-8)return false;const hit=Math.round(base*this.character.damage);this.hp=Math.max(0,this.hp-hit);this.invulnerableUntil=this.time+1.5;this.stats.hits++;this.battleLog.push({type:'hurt',hit,source,time:this.time});if(this.hp===0){this.state='dead';this.held=false;this.projectiles=[];}return true;}
   useHeart(){if(this.state!=='running'||this.hp<=0||this.hearts<=0n||this.heartUses>=2||this.time-this.heartAt<1-1e-8)return false;if(!this.onHeart())return false;this.hearts--;this.heartUses++;this.stats.hearts++;this.heartAt=this.time;this.maxHP+=this.character.heart;this.hp+=this.character.heart;return true;}
   tryMonster(){
-   const info=S.stageInfo(this.stage);if(this.stage===1||this.time<this.safeUntil||this.time<this.monsterAfter||this.time<this.breathUntil||this.time<this.nextMonster||this.time<(this.obstacleRecoveryUntil||0)||this.fieldBlocked?.())return;
+   const info=S.stageInfo(this.stage);if(this.platforms.length||this.time<this.platformRecoveryUntil||this.stage===1||this.time<this.safeUntil||this.time<this.monsterAfter||this.time<this.breathUntil||this.time<this.nextMonster||this.time<(this.obstacleRecoveryUntil||0)||this.fieldBlocked?.())return;
    // Runtime reservations: do not introduce a new actor into an unresolved hazard lane.
    if(this.monsters.some(m=>m.hp>0&&m.x+W>0)||this.obstacles.some(o=>o.x+o.w>this.scroll)){return;}
    let roll=this.rng()*100,index=0;while(index<2&&roll>=info.weights[index])roll-=info.weights[index++];const type=S.monsters[index];
@@ -30,7 +30,7 @@
    if(this.state!=='running')return;
    super.step(dt,autopilot);
    if(this.stage!==this.stageSeen){this.stageSeen=this.stage;const i=S.stageInfo(this.stage);if(i.interval)this.nextMonster=Math.min(this.nextMonster,this.time+i.interval[0]+this.rng()*(i.interval[1]-i.interval[0]));}
-   for(const o of this.obstacles){if(o.arrival&&!o.safetySeen){o.safetySeen=true;this.obstacleRecoveryUntil=Math.max(this.obstacleRecoveryUntil||0,this.time+2*640*Math.sqrt(1.2)/1700+(o.grade===2?2.5:1.2));}if(o.hit&&!o.applied){o.applied=true;this.stats.obstacles++;this.hurt(o.damage,'obstacle:'+o.id);}}
+   for(const o of this.obstacles){if(o.arrival&&!o.safetySeen){o.safetySeen=true;this.obstacleRecoveryUntil=Math.max(this.obstacleRecoveryUntil||0,this.time+2*640*Math.sqrt(this.traits?1.8:1.2)/1700+(o.grade===2?2.5:1.2));}if(o.hit&&!o.applied){o.applied=true;this.stats.obstacles++;this.hurt(o.damage,'obstacle:'+o.id);}}
    if(this.state!=='running')return;
    this.tryMonster();if(this.held)this.attack(this.heldKind||'melee');
    const scrollSpeed=R.PHYSICS.speed*this.scale;

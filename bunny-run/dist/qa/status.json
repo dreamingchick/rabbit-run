@@ -48,5 +48,20 @@
       "monster24unit/0.12s recoil and0.12s local freeze;4.5s cap",
       "last-enemy2s new hazard rest; existing actors preserved;carrots allowed"
     ]
+  },
+  "currentGrowthIntegration": {
+    "rules": "growth-v1",
+    "approval": "추천안으로 진행해보자",
+    "scope": "한 게임에서 속도/점프 성장·캐릭터 배율·HP/전투·높은 길 통합",
+    "runtime": "현재 검수 메인에 통합; 라이브 미반영",
+    "validation": {
+      "seedPaths": 5000,
+      "attackingPaths": 5000,
+      "numericCombatCases": 4410,
+      "failedPaths": 0,
+      "browserAndRealDevice": "브라우저 연결 불가로 미확인"
+    },
+    "data": "기존 v3 원문 보존, 성장 전용 키에 사본 계승; 재화 중복 합산 없음",
+    "ranking": "성장 규칙 기록과 기존 모험 기록 구분"
   }
 }
