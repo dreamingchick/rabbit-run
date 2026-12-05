@@ -7,5 +7,11 @@
   "golden": 860,
   "reached": 58,
   "notReached": 62,
-  "groundRate": 0.7137176938369781
+  "groundRate": 0.7137176938369781,
+  "natural": {
+    "cases": 5000,
+    "platforms": 10554,
+    "empty": 0,
+    "highCollected": 13143
+  }
 }
