@@ -20,3 +20,5 @@
 - 화면/터치 검수는 제어 가능한 브라우저가 없어 미확인.61자산 빌드/오프라인 목록·HTTP 검사 통과.
 - HP/캐릭터 배율/재화/새 규칙 랭킹4항목 구체안 승인 대기. 현재 모험 메인/게임/랭킹 API와 운영은 변경하지 않음.
 - 자세한 구현/실패·미확인/다음 단계는 growth-development/.sites-checkout/reports/GROWTH-RESTORE-PHASE1.md 참조.
+
+- 복원 비교 시험장 검수 배포: Sites 저장버전15, 소스 ecef1f45225eaae470b8d227441fa0709d5c8b44. https://pd1-bunnyrun-review-20261202.snugbrink3.chatgpt.site/qa/growth-run.html . 단일 게임 통합 완료본이 아니며4항목 승인 대기.
